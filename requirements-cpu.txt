@@ -1,0 +1,6 @@
+# Data, labeling, MLP baseline and tools (local PC, CPU)
+# PyTorch CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+pyyaml
+numpy
+sentence-transformers
+openai

@@ -1,0 +1,52 @@
+# EDIT THIS FILE before running anything.
+# Allowed values are lowercase and unaccented (the scorer compares in lowercase).
+# Schema v0: CUSTOMER profile per conversation. Version it (v1, v2...) when definitions change.
+
+task:
+  fields:
+    intencao: [compra, duvida_produto, suporte_pos_venda, reclamacao, cancelamento, informacao_geral, outro]
+    etapa_funil: [curioso, considerando, pronto_para_comprar, cliente_ativo, perdido]   # read by the LLM from the text, not taken from the CRM
+    objecao_principal: [preco, pagamento, tempo, confianca, necessidade, concorrente, nenhuma, outra]
+    sentimento: [negativo, neutro, positivo]
+    urgencia: [baixa, media, alta]
+    desfecho: [venda, sem_venda, suporte, em_processo]   # what happened at the END of the visible excerpt (see docs/label-definitions.md)
+  primary_field: intencao      # used in macro-F1 and the baseline
+  system_instruction: >
+    Voce analisa uma conversa de atendimento por WhatsApp entre um cliente e um atendente de
+    uma empresa que vende cursos online. Descreva o perfil
+    do CLIENTE com base apenas no que esta escrito na conversa.
+    Responda apenas com um JSON valido, sem texto antes ou depois.
+
+# The funnel stage does NOT come from the CRM (unreliable funnels): the model predicts it and a human labels it in gold.
+
+data:
+  dir: data
+  n_gold: 150        # human-labeled chunks (truth for evaluation); can grow later without leakage (see 02_make_splits.py)
+  n_train: 2000      # chunks labeled by a teacher (model/API whose license allows training)
+  seed: 42
+
+model:
+  base: Qwen/Qwen3-4B
+  hub_repo: SEU_USUARIO/crm-qwen3-4b-lora
+  max_len: 1536      # MEASURE the chunk token distribution (p90) before fixing
+
+# Set the thresholds BEFORE seeing the result.
+# While they are null, the gate fails on purpose.
+# Gate v1 (round 1, intent only). Gate v2, used in round 2: mean macro-F1 of the six fields >= 0.60 on the reference set, JSON >= 0.98.
+gate:
+  min_macro_f1: 0.65
+  min_json_valid: 0.98
+
+# Criteria to accept a quantized serving variant (set BEFORE measuring).
+# They compare with bf16 of the SAME adapter; the gate above does not change.
+quant:
+  max_macro_f1_drop: 0.03
+  min_agreement_vs_bf16: 0.95
+
+# Drift monitor (tools/drift_monitor.py): thresholds set BEFORE use.
+# JS = Jensen-Shannon divergence (base 2) between the predicted class distribution in the window and the reference.
+drift:
+  js_warn: 0.10
+  js_alert: 0.20
+  max_invalid_rate: 0.02
+  min_n: 100

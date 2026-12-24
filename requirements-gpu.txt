@@ -1,0 +1,12 @@
+# SFT and evaluation (L4). Pin the versions that work.
+torch
+transformers
+peft
+trl
+bitsandbytes
+accelerate
+datasets
+huggingface_hub
+pyyaml
+numpy
+openai

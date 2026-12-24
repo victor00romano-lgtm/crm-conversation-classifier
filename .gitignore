@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+.salt
+# customer data, labels, models
+data/
+*.jsonl
+!sample/*.jsonl
+outputs/
+adapters/
+l4_dump/
+*.tgz
+# personal notes and material outside the project
+notas/
+outros/
+# build artifacts
+__pycache__/
+*.pyc
+.venv*/
