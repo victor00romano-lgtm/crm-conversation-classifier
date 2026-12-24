@@ -15,6 +15,10 @@ Both thresholds were set before the rounds.
 
 **We chose to ship this to production**, on a real case: generating a report from customer conversations. The limits listed below still apply.
 
+Shipping decision: the model runs on one real case, generating a report from customer conversations. Objection (objecao_principal) is not used to drive any decision, a person reads the report before it is used, and the model is re-evaluated when a new unseen reference set is labeled.
+
+Anonymization runs before anything else and is not taken on trust. 30% of the reference conversations were read by hand looking for names, phone numbers, documents and addresses, and the first pass found two remaining identifiers. After adding further checks, the same review found none.
+
 ## Task
 For each conversation the model returns six fields: `intencao` (intent), `etapa_funil` (funnel stage), `objecao_principal` (main objection), `sentimento` (sentiment), `urgencia` (urgency) and `desfecho` (outcome). The conversations are in Portuguese, and so are the field names and label values. See [docs/label-definitions.md](docs/label-definitions.md).
 
