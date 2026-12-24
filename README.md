@@ -28,9 +28,6 @@ For each conversation the model returns six fields: `intencao` (intent), `etapa_
 7. **Gate:** results are checked against preset thresholds.
 8. **Serve and measure:** vLLM with the LoRA adapter, bf16 vs fp8 weights, cost per 1,000 messages.
 
-## Dashboard
-
-
 ## Data
 | Set | Size | Used for |
 |---|---|---|
