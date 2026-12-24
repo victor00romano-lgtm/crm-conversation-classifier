@@ -29,8 +29,7 @@ For each conversation the model returns six fields: `intencao` (intent), `etapa_
 8. **Serve and measure:** vLLM with the LoRA adapter, bf16 vs fp8 weights, cost per 1,000 messages.
 
 ## Dashboard
-<!-- space reserved for a Grafana-style chart -->
-_Chart to be added._
+
 
 ## Data
 | Set | Size | Used for |
