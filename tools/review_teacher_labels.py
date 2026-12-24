@@ -49,7 +49,7 @@ def load_fields():
 
 
 def definition(name):
-    path = ROOT / "DEFINICOES.md"
+    path = ROOT / "docs/label-definitions.md"
     if not path.exists():
         return "(definitions file not found)"
     m = re.search(rf"^## {name}\b.*?(?=^## |\Z)", path.read_text(encoding="utf-8"), re.M | re.S)
@@ -59,7 +59,7 @@ def definition(name):
 
 def notes(name, options):
     """Comment on each option (table or list in the definitions file) and the field tie-break rules."""
-    path = ROOT / "DEFINICOES.md"
+    path = ROOT / "docs/label-definitions.md"
     text = path.read_text(encoding="utf-8") if path.exists() else ""
     m = re.search(rf"^## {name}\b.*?(?=^## |\Z)", text, re.M | re.S)
     section = m.group(0) if m else ""

@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from common import load_config, read_jsonl
-ap = argparse.ArgumentParser(); ap.add_argument("--out", default="RELATORIO_DISCREPANCIAS.md"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--out", default="discrepancy_report.md"); a = ap.parse_args()
 cfg = load_config("config.yaml"); d = Path(cfg["data"]["dir"]); F = cfg["task"]["fields"]
 gold = read_jsonl(d / "gold.jsonl"); tr = read_jsonl(d / "train_labeled.jsonl")
 def wilson(k, n, z=1.96):

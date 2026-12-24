@@ -11,7 +11,7 @@ from common import load_config, read_jsonl, macro_f1, accuracy, bootstrap_ci
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--teacher", default="data/gold_teacher.jsonl")
-ap.add_argument("--out", default="RELATORIO_GOLD.md")
+ap.add_argument("--out", default="gold_report.md")
 a = ap.parse_args()
 cfg = load_config("config.yaml"); d = Path(cfg["data"]["dir"]); F = cfg["task"]["fields"]
 gate = cfg["gate"]; primary = cfg["task"].get("primary_field", "intencao")

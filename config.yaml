@@ -27,7 +27,7 @@ data:
 
 model:
   base: Qwen/Qwen3-4B
-  hub_repo: SEU_USUARIO/crm-qwen3-4b-lora
+  hub_repo: your-username/crm-qwen3-4b-lora
   max_len: 1536      # MEASURE the chunk token distribution (p90) before fixing
 
 # Set the thresholds BEFORE seeing the result.
